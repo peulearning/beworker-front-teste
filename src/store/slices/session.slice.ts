@@ -3,7 +3,7 @@
 import { createSlice } from '@reduxjs/toolkit';
 import type { PayloadAction } from '@reduxjs/toolkit';
 
-import { setAuthCookie } from '@/lib/auth/client-auth-cookie';
+import { removeAuthCookie, setAuthCookie } from '@/lib/auth/client-auth-cookie';
 
 import { authApi } from '../services';
 import type { User } from '../services';
@@ -30,6 +30,12 @@ const sessionSlice = createSlice({
         setAuthCookie(action.payload.token);
       }
     },
+    // 🟢 Action para limpar a sessão no Redux e nos Cookies
+    clearSession: (state) => {
+      state.user = null;
+      state.token = null;
+      removeAuthCookie();
+    },
   },
   extraReducers: (builder) => {
     builder.addMatcher(authApi.endpoints.signIn.matchFulfilled, (state, action) => {
@@ -43,7 +49,7 @@ const sessionSlice = createSlice({
   },
 });
 
-export const { setSession } = sessionSlice.actions;
+export const { setSession, clearSession } = sessionSlice.actions;
 
 export const sessionReducer = sessionSlice.reducer;
 
