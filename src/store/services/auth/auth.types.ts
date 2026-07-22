@@ -28,7 +28,7 @@ export type Session = {
 //   accessToken: string;
 //   refreshToken: string;
 //   expiresAt: string;
-// };
+// };,
 
 export type SignInDto = {
   email: string;
@@ -38,4 +38,13 @@ export type SignInDto = {
 export type SignInResponse = {
   user: User;
   token: string;
+};
+
+export type SignUpDto = {
+  name: string;
+  email: string;
+  password: string;
+  verifyPassword: string;
+  inviteCode: string;
+  phone?: string;
 };
