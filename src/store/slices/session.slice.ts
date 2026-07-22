@@ -30,7 +30,6 @@ const sessionSlice = createSlice({
         setAuthCookie(action.payload.token);
       }
     },
-    // 🟢 Action para limpar a sessão no Redux e nos Cookies
     clearSession: (state) => {
       state.user = null;
       state.token = null;
@@ -43,7 +42,7 @@ const sessionSlice = createSlice({
       state.token = action.payload.token;
 
       if (action.payload.token) {
-        setAuthCookie(action.payload.token);
+        setAuthCookie(action.payload.token, action.payload.user?.platformRole);
       }
     });
   },

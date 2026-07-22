@@ -52,9 +52,13 @@ function logStructuredError(log: StructuredApiLog): void {
 
 function handleStatusSideEffects(status: FetchBaseQueryError['status'], code: ApiErrorCode): void {
   if (status === 401) {
-    // Future: trigger refresh token flow or global logout
-    return;
+  if (typeof window !== 'undefined') {
+    document.cookie = 'auth_token=; path=/; expires=Thu, 01 Jan 1970 00:00:01 GMT;';
+    document.cookie = 'user_role=; path=/; expires=Thu, 01 Jan 1970 00:00:01 GMT;';
+    window.location.href = '/sign-in';
   }
+  return;
+}
 
   if (status === 403) {
     // Future: permission denied modal / redirect
