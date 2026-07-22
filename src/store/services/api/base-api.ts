@@ -2,7 +2,7 @@ import { createApi } from '@reduxjs/toolkit/query/react';
 
 import { baseQueryWithReauth } from './base-query';
 
-export const apiTagTypes = ['Auth', 'Dashboard', 'DashboardStats', 'Orders'] as const;
+export const apiTagTypes = ['Auth', 'Dashboard', 'DashboardStats', 'Orders', 'Partners', 'Invitations'] as const;
 
 export type ApiTagType = (typeof apiTagTypes)[number];
 
