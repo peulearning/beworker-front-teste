@@ -1,5 +1,7 @@
 'use client';
 
+import Link from 'next/link';
+
 import { Bell, Magnifier, PersonPlus } from '@gravity-ui/icons';
 
 import { Button } from '@heroui/react';
@@ -24,10 +26,12 @@ export function DashboardNavbar({ title = 'Good morning, Kate' }: DashboardNavba
         <IconButton label="Notifications" size="sm" variant="tertiary">
           <Bell className="size-4" />
         </IconButton>
+        <Link href="/partners">
         <Button size="sm">
           <PersonPlus className="size-4" />
           Invite
         </Button>
+        </Link>
       </div>
     </header>
   );

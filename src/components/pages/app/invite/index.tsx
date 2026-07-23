@@ -30,7 +30,7 @@ export function InvitePage() {
       await triggerValidate(cleanCode).unwrap();
 
       // Se a API retornar sucesso, avança para o cadastro
-      router.push(`/auth/sign-up?code=${encodeURIComponent(cleanCode)}`);
+      router.push(`/sign-up?code=${encodeURIComponent(cleanCode)}`);
     } catch (error: any) {
       // Captura o erro retornado pela API
       const apiMessage =
