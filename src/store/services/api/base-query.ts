@@ -1,6 +1,8 @@
 import type { BaseQueryFn, FetchArgs, FetchBaseQueryError } from '@reduxjs/toolkit/query';
 import { fetchBaseQuery, retry } from '@reduxjs/toolkit/query/react';
 
+
+
 import { env } from '@/env';
 import { getAuthCookie } from '@/lib/auth/client-auth-cookie';
 
@@ -19,11 +21,10 @@ function generateRequestId(): string {
 
 /** Prepared for future auth token resolution (cookies, session storage, etc.). */
 function getAuthToken(): string | null {
-  if (typeof window === 'undefined') {
-    return null;
-  }
-  return getAuthCookie() ?? null;
-  // Future: read from secure session storage or auth slice
+  if (typeof window === 'undefined') return null;
+  const token = getAuthCookie(); // 👈 LÊ EXATAMENTE DE appConfig.token
+  if (!token || token === 'undefined' || token === 'null') return null;
+  return token.replace(/^Bearer\s+/i, '').replace(/^["']|["']$/g, '').trim();
 }
 
 function resolveBaseUrl(): string {
@@ -78,6 +79,8 @@ const rawBaseQuery = fetchBaseQuery({
   },
 });
 
+
+
 const baseQueryWithRetry = retry(rawBaseQuery, { maxRetries: MAX_RETRIES });
 
 /**
@@ -105,5 +108,8 @@ export const baseQueryWithReauth: BaseQueryFn<
 
   return result;
 };
+
+
+
 
 export { generateRequestId, getAuthToken, resolveBaseUrl };
